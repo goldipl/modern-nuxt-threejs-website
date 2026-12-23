@@ -108,7 +108,7 @@ onBeforeUnmount(() => mm?.revert())
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--accent);
 }
 
 .about-fact dd {

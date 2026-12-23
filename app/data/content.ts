@@ -18,9 +18,10 @@ export const profile = {
     { label: 'Dribbble', href: 'https://dribbble.com/' },
     { label: 'X', href: 'https://x.com/' },
   ],
+  /** Liczniki w hero; etykiety są w `content.*.hero.statLabels` pod tym samym `id`. */
   stats: [
-    { value: 3, suffix: '+' },
-    { value: 10, suffix: '+' },
+    { id: 'tech', value: 10, suffix: '+' },
+    { id: 'years', value: 8, suffix: '+' },
   ],
 }
 
@@ -59,10 +60,10 @@ export interface ProjectBase {
 }
 
 export const projects: ProjectBase[] = [
-  { id: 'aurora', year: 2026, tags: ['Nuxt 4', 'Stripe', 'Pinia'], colors: ['#ff5a14', '#ffb36b', '#1a0705'], layout: 'shop', theme: 'light' },
-  { id: 'pulse', year: 2025, tags: ['Vue 3', 'WebSocket', 'D3.js'], colors: ['#3a6bff', '#9bb6ff', '#0a1030'], layout: 'dashboard', theme: 'dark' },
-  { id: 'orbit', year: 2025, tags: ['Three.js', 'GLSL', 'GSAP'], colors: ['#e5200f', '#ff7a2e', '#160605'], layout: '3d', theme: 'dark' },
-  { id: 'nomad', year: 2024, tags: ['Node.js', 'PostgreSQL', 'Prisma'], colors: ['#ff6a2b', '#ffd2b5', '#2b120c'], layout: 'booking', theme: 'light' },
+  { id: 'aurora', year: 2026, tags: ['Nuxt 4', 'Stripe', 'Pinia'], colors: ['#ff2b44', '#ff9aa8', '#1a0509'], layout: 'shop', theme: 'light' },
+  { id: 'pulse', year: 2025, tags: ['Vue 3', 'WebSocket', 'D3.js'], colors: ['#6c63ff', '#b4aeff', '#0f0c2e'], layout: 'dashboard', theme: 'dark' },
+  { id: 'orbit', year: 2025, tags: ['Three.js', 'GLSL', 'GSAP'], colors: ['#d10f2c', '#ff5c7a', '#150409'], layout: '3d', theme: 'dark' },
+  { id: 'nomad', year: 2024, tags: ['Node.js', 'PostgreSQL', 'Prisma'], colors: ['#ff4d63', '#ffd3d9', '#260a10'], layout: 'booking', theme: 'light' },
 ]
 
 export interface Content {
@@ -75,7 +76,7 @@ export interface Content {
   preloader: string[]
   hero: {
     tagline: string[]
-    statLabels: string[]
+    statLabels: Record<string, string>
     roleTop: string
     roleBottom: string
     typing: string[]
@@ -150,7 +151,8 @@ export const content: Record<Lang, Content> = {
     preloader: ['Design', 'Code', 'Motion', '3D', 'Nuxt'],
     hero: {
       tagline: ['Tworzę cyfrowe', 'doświadczenia, które dobrze', 'wyglądają i działają', 'jeszcze lepiej.'],
-      statLabels: ['Lata doświadczenia', 'Opanowanych technologii'],
+      // `\n` = miejsce złamania etykiety pod tarczą
+      statLabels: { tech: 'Opanowanych\ntechnologii', years: 'Lat\ndoświadczenia' },
       roleTop: 'Full Stack',
       roleBottom: 'Developer',
       typing: ['Nuxt JS / Vue', 'TypeScript / Node.js', 'Three.js / WebGL', 'GSAP / Motion'],
@@ -255,7 +257,7 @@ export const content: Record<Lang, Content> = {
     preloader: ['Design', 'Code', 'Motion', '3D', 'Nuxt'],
     hero: {
       tagline: ['Building digital', 'experiences that look', 'good and work', 'even better.'],
-      statLabels: ['Years of experience', 'Technologies mastered'],
+      statLabels: { tech: 'Technologies\nmastered', years: 'Years of\nexperience' },
       roleTop: 'Full Stack',
       roleBottom: 'Developer',
       typing: ['Nuxt JS / Vue', 'TypeScript / Node.js', 'Three.js / WebGL', 'GSAP / Motion'],

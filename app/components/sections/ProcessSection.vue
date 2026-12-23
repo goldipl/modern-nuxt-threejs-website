@@ -192,14 +192,14 @@ onBeforeUnmount(() => mm?.revert())
   border-radius: 14px;
   border: 1px solid var(--line);
   background:
-    radial-gradient(120% 80% at 100% 0%, rgba(255, 90, 20, 0.18), transparent 55%),
+    radial-gradient(120% 80% at 100% 0%, rgba(255, 43, 68, 0.18), transparent 55%),
     var(--ink-2);
   transform-origin: 0% 50%;
   transition: border-color 0.5s;
 }
 
 .step-inner:hover {
-  border-color: rgba(255, 90, 20, 0.6);
+  border-color: rgba(255, 43, 68, 0.6);
 }
 
 .step-top {
@@ -220,8 +220,8 @@ onBeforeUnmount(() => mm?.revert())
 .step-duration {
   padding: 5px 12px;
   border-radius: 999px;
-  background: rgba(255, 90, 20, 0.15);
-  color: var(--orange-soft);
+  background: rgba(255, 43, 68, 0.15);
+  color: var(--accent-soft);
   font-family: var(--font-mono);
   font-size: 11px;
   white-space: nowrap;
@@ -288,7 +288,7 @@ onBeforeUnmount(() => mm?.revert())
 .progress-bar i {
   display: block;
   height: 100%;
-  background: var(--orange);
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
 }

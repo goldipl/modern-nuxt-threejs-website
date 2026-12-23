@@ -33,7 +33,8 @@ function playIntro() {
     .from(q('.hero-name--solid .ch'), { yPercent: 120, rotateX: -110, duration: 1.9, stagger: 0.06 }, 0)
     .from(q('.hero-name--outline .ch'), { yPercent: 120, rotateX: -110, duration: 1.9, stagger: 0.06 }, 0)
     .from(q('.hero-tagline .line-inner, .hero-role .line-inner'), { yPercent: 115, duration: 1.4, stagger: 0.07 }, 0.25)
-    .from(q('.stat-card'), { y: 80, rotateX: -70, opacity: 0, duration: 1.5, stagger: 0.12, transformOrigin: '50% 100%', clearProps: 'transform' }, 0.4)
+    .from(q('.hero-stats'), { y: 60, rotateX: -50, transformPerspective: 900, opacity: 0, duration: 1.5, transformOrigin: '50% 100%', clearProps: 'transform,opacity' }, 0.4)
+    .from(q('.dial-svg'), { rotate: -140, scale: 0.55, opacity: 0, duration: 1.8, stagger: 0.15, clearProps: 'transform,opacity' }, 0.55)
     .from(q('.hero-typing, .hero-meta, .hero-scroll'), { y: 16, opacity: 0, duration: 1.1, stagger: 0.08 }, 0.8)
 }
 
@@ -117,16 +118,18 @@ onBeforeUnmount(() => {
           <span v-for="(line, i) in c.hero.tagline" :key="`${i}-${line}`" class="line"><span class="line-inner">{{ line }}</span></span>
         </p>
         <div class="hero-stats">
-          <StatCard
-            v-for="(s, i) in profile.stats"
-            :key="i"
-            :value="s.value"
-            :suffix="s.suffix"
-            :label="c.hero.statLabels[i] ?? ''"
-            :variant="i === 0 ? 'solid' : 'glass'"
-            :play="ready"
-            :delay="0.5 + i * 0.15"
-          />
+          <template v-for="(s, i) in profile.stats" :key="s.id">
+            <span v-if="i > 0" class="hero-stats-divider" aria-hidden="true" />
+            <StatDial
+              :value="s.value"
+              :suffix="s.suffix"
+              :label="c.hero.statLabels[s.id] ?? ''"
+              :index="i + 1"
+              :play="ready"
+              :delay="0.6 + i * 0.15"
+              :reverse="i % 2 === 1"
+            />
+          </template>
         </div>
       </div>
 
@@ -181,7 +184,7 @@ onBeforeUnmount(() => {
   width: min(78vw, 1200px);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, rgba(255, 214, 170, 0.55), rgba(255, 140, 70, 0.22) 45%, transparent 75%);
+  background: radial-gradient(closest-side, rgba(255, 190, 200, 0.55), rgba(255, 60, 95, 0.22) 45%, transparent 75%);
 }
 
 .hero-glow--right {
@@ -189,7 +192,7 @@ onBeforeUnmount(() => {
   top: -25vh;
   width: 70vw;
   height: 150vh;
-  background: radial-gradient(closest-side, rgba(140, 8, 4, 0.55), transparent);
+  background: radial-gradient(closest-side, rgba(70, 2, 14, 0.55), transparent);
 }
 
 .hero-glow--left {
@@ -197,7 +200,7 @@ onBeforeUnmount(() => {
   bottom: -40vh;
   width: 60vw;
   aspect-ratio: 1;
-  background: radial-gradient(closest-side, rgba(255, 180, 70, 0.35), transparent);
+  background: radial-gradient(closest-side, rgba(255, 105, 135, 0.35), transparent);
 }
 
 .hero-grid {
@@ -300,11 +303,30 @@ onBeforeUnmount(() => {
   display: block;
 }
 
+/* Szklana kapsuła z dwiema tarczami */
 .hero-stats {
+  --dial: clamp(70px, 6.2vw, 110px);
   display: flex;
-  gap: 10px;
+  align-items: center;
+  gap: clamp(14px, 1.5vw, 26px);
+  width: fit-content;
+  max-width: 100%;
   margin-top: clamp(20px, 4vh, 44px);
-  perspective: 900px;
+  padding: clamp(7px, 0.6vw, 11px) clamp(18px, 1.8vw, 32px) clamp(7px, 0.6vw, 11px) clamp(7px, 0.6vw, 11px);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 999px;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.07));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 30px 60px -30px rgba(50, 2, 10, 0.6);
+}
+
+.hero-stats-divider {
+  flex: none;
+  align-self: stretch;
+  width: 1px;
+  margin: 10px 0;
+  background: linear-gradient(transparent, rgba(255, 255, 255, 0.5), transparent);
 }
 
 .hero-right {
@@ -434,7 +456,10 @@ onBeforeUnmount(() => {
   }
 
   .hero-stats {
+    --dial: 60px;
+    gap: 12px;
     margin-top: 18px;
+    padding-right: 16px;
   }
 
   .hero-scroll {
@@ -447,8 +472,8 @@ onBeforeUnmount(() => {
     padding-top: calc(var(--header-h) + 6vh);
   }
 
-  .stat-card {
-    width: 128px;
+  .hero-stats {
+    --dial: 62px;
   }
 }
 </style>

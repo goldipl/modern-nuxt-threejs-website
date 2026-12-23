@@ -121,7 +121,7 @@ onBeforeUnmount(() => {
 }
 
 .faq-cta:hover {
-  background: var(--orange);
+  background: var(--accent);
 }
 
 .faq-list {
@@ -145,7 +145,7 @@ onBeforeUnmount(() => {
 .faq-num {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--orange);
+  color: var(--accent);
 }
 
 .faq-q-text {
@@ -185,8 +185,8 @@ onBeforeUnmount(() => {
 }
 
 .is-open .faq-icon {
-  background: var(--orange);
-  border-color: var(--orange);
+  background: var(--accent);
+  border-color: var(--accent);
   color: #fff;
   transform: rotate(180deg);
 }

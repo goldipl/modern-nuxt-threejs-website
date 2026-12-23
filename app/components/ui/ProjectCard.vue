@@ -93,7 +93,7 @@ const num = computed(() => String(props.index + 1).padStart(2, '0'))
 .project-num {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--orange);
+  color: var(--accent);
 }
 
 .project-title {

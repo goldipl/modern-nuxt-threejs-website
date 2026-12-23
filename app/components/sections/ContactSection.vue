@@ -116,7 +116,7 @@ onBeforeUnmount(() => {
   aspect-ratio: 1;
   transform: translateY(-50%);
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 214, 170, 0.45), transparent 70%);
+  background: radial-gradient(closest-side, rgba(255, 190, 200, 0.45), transparent 70%);
   z-index: -1;
 }
 
@@ -170,7 +170,7 @@ onBeforeUnmount(() => {
   font-weight: 600;
   text-align: center;
   overflow: hidden;
-  box-shadow: 0 30px 60px -24px rgba(60, 5, 0, 0.6);
+  box-shadow: 0 30px 60px -24px rgba(50, 2, 10, 0.6);
 }
 
 .contact-cta::before {

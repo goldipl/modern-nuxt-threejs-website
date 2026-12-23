@@ -103,7 +103,7 @@ onBeforeUnmount(() => mm?.revert())
 .work-count {
   font-family: var(--font-mono);
   font-size: clamp(14px, 1.2vw, 20px);
-  color: var(--orange);
+  color: var(--accent);
 }
 
 .work-intro {

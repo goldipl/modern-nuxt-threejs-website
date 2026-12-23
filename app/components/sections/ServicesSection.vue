@@ -204,8 +204,8 @@ onBeforeUnmount(() => mm?.revert())
 
 .service-link:hover .service-icon {
   transform: rotate(45deg);
-  background: var(--orange);
-  border-color: var(--orange);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 @media (max-width: 960px) {

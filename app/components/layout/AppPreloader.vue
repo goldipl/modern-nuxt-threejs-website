@@ -45,7 +45,7 @@ onMounted(async () => {
     .call(() => clearInterval(wordTimer))
     .to(q('.pl-inner > *'), { yPercent: -60, opacity: 0, duration: 0.6, ease: 'power3.in', stagger: 0.05 })
     .to(q('.pl-layer--ink'), { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.1, ease: 'expo.inOut' }, '-=0.2')
-    .to(q('.pl-layer--orange'), { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.1, ease: 'expo.inOut' }, '-=0.92')
+    .to(q('.pl-layer--accent'), { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.1, ease: 'expo.inOut' }, '-=0.92')
     .call(() => {
       ready.value = true
       $lenis?.start()
@@ -68,7 +68,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div v-if="!done" ref="root" class="preloader" aria-hidden="true">
-    <div class="pl-layer pl-layer--orange" />
+    <div class="pl-layer pl-layer--accent" />
     <div class="pl-layer pl-layer--ink">
       <div class="pl-inner">
         <div class="pl-top">
@@ -113,7 +113,7 @@ onBeforeUnmount(() => {
   clip-path: inset(0% 0% 0% 0%);
 }
 
-.pl-layer--orange {
+.pl-layer--accent {
   background: var(--grad-hero);
 }
 
@@ -151,7 +151,7 @@ onBeforeUnmount(() => {
   position: absolute;
   left: 0;
   top: 0;
-  background: linear-gradient(90deg, #ff8a3d, #ff3d12);
+  background: linear-gradient(90deg, #ff5a70, #d10f2c);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -188,7 +188,7 @@ onBeforeUnmount(() => {
 .pl-bar i {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, var(--orange), var(--red));
+  background: linear-gradient(90deg, var(--accent), var(--accent-deep));
   transform: scaleX(0);
   transform-origin: left;
 }
@@ -205,6 +205,6 @@ onBeforeUnmount(() => {
   font-size: 0.22em;
   vertical-align: top;
   margin-left: 0.1em;
-  color: var(--orange);
+  color: var(--accent);
 }
 </style>

@@ -70,7 +70,7 @@ onBeforeUnmount(() => cleanup?.())
         </template>
       </div>
     </div>
-    <div class="strip strip--orange" aria-hidden="true">
+    <div class="strip strip--accent" aria-hidden="true">
       <div ref="trackB" class="track">
         <template v-for="n in 2" :key="n">
           <span v-for="t in rowB" :key="`${n}-${t}`" class="item">
@@ -112,7 +112,7 @@ onBeforeUnmount(() => cleanup?.())
   box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
 }
 
-.strip--orange {
+.strip--accent {
   margin-top: -1.9em;
   background: var(--grad-hero);
   color: #fff;
@@ -133,10 +133,10 @@ onBeforeUnmount(() => cleanup?.())
   margin: 0 0.6em;
   font-style: normal;
   font-size: 0.6em;
-  color: var(--orange);
+  color: var(--accent);
 }
 
-.strip--orange .item i {
+.strip--accent .item i {
   color: var(--ink);
 }
 </style>

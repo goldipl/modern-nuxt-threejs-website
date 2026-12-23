@@ -2,26 +2,26 @@
    Tokens
    ========================================================= */
 :root {
-  --orange: #ff5a14;
-  --orange-soft: #ff8a4c;
-  --peach: #ffd0b5;
-  --red: #e5200f;
-  --red-deep: #a90f08;
-  --ink: #120705;
-  --ink-2: #1b0c08;
-  --ink-3: #2a140e;
-  --paper: #f5ede7;
-  --paper-2: #ebdfd6;
+  --accent: #ff2b44;
+  --accent-soft: #ff6b7d;
+  --accent-pale: #ffd3d9;
+  --accent-deep: #d10f2c;
+  --accent-dark: #7d0919;
+  --ink: #0c0a0b;
+  --ink-2: #151213;
+  --ink-3: #241e20;
+  --paper: #f3f0ef;
+  --paper-2: #e6e1e0;
   --white: #fff;
-  --blue: #3a6bff;
+  --violet: #6c63ff;
   --green: #3cff8f;
 
   --line: rgba(255, 255, 255, 0.14);
-  --line-dark: rgba(18, 7, 5, 0.14);
+  --line-dark: rgba(12, 10, 11, 0.14);
   --muted: rgba(255, 255, 255, 0.62);
-  --muted-dark: rgba(18, 7, 5, 0.62);
+  --muted-dark: rgba(12, 10, 11, 0.62);
 
-  --grad-hero: linear-gradient(100deg, #ff7b1f 0%, #ff5a14 30%, #f2380f 62%, #c3140b 100%);
+  --grad-hero: linear-gradient(100deg, #ff4d63 0%, #ff2b44 30%, #e0122f 62%, #8f0a1d 100%);
 
   --font-sans: 'Inter Tight Variable', 'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -89,7 +89,7 @@ img, svg, canvas {
 }
 
 ::selection {
-  background: var(--orange);
+  background: var(--accent);
   color: var(--white);
 }
 
@@ -153,8 +153,8 @@ img, svg, canvas {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--orange);
-  box-shadow: 0 0 0 4px rgba(255, 90, 20, 0.22);
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(255, 43, 68, 0.22);
 }
 
 .section-label.is-dark {

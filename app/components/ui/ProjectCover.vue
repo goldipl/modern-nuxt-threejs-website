@@ -85,8 +85,8 @@ const booked = [9, 10, 11, 12, 13]
 <style scoped>
 .cover {
   --win-bg: #fff;
-  --win-line: rgba(18, 7, 5, 0.1);
-  --win-line-strong: rgba(18, 7, 5, 0.22);
+  --win-line: rgba(12, 10, 11, 0.1);
+  --win-line-strong: rgba(12, 10, 11, 0.22);
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
@@ -421,8 +421,8 @@ const booked = [9, 10, 11, 12, 13]
 }
 
 .ui-swatches i:nth-child(2) { background: var(--c2); }
-.ui-swatches i:nth-child(3) { background: #3a6bff; }
-.ui-swatches i:nth-child(4) { background: #f5ede7; }
+.ui-swatches i:nth-child(3) { background: #6c63ff; }
+.ui-swatches i:nth-child(4) { background: #f3f0ef; }
 
 .ui-panel .ui-btn {
   margin-top: auto;

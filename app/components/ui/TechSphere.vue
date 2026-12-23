@@ -132,9 +132,9 @@ onBeforeUnmount(() => cleanup?.())
   inset: 22%;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 35% 30%, rgba(255, 170, 110, 0.9), transparent 45%),
-    radial-gradient(circle at 70% 75%, rgba(58, 107, 255, 0.55), transparent 50%),
-    radial-gradient(circle, #ff4a12, #b3130a 60%, #3a0a06);
+    radial-gradient(circle at 35% 30%, rgba(255, 150, 170, 0.9), transparent 45%),
+    radial-gradient(circle at 70% 75%, rgba(108, 99, 255, 0.55), transparent 50%),
+    radial-gradient(circle, #ff2b44, #a80c22 60%, #2a0610);
   filter: blur(30px);
   opacity: 0.55;
   animation: core-pulse 6s ease-in-out infinite;
@@ -158,7 +158,7 @@ onBeforeUnmount(() => cleanup?.())
 .sphere-orbit--b {
   inset: 14%;
   border-style: solid;
-  border-color: rgba(255, 90, 20, 0.28);
+  border-color: rgba(255, 43, 68, 0.28);
   animation: orbit-b 30s linear infinite;
 }
 
@@ -184,7 +184,7 @@ onBeforeUnmount(() => cleanup?.())
   padding: 8px 14px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(27, 12, 8, 0.65);
+  background: rgba(21, 18, 19, 0.65);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   font-family: var(--font-mono);
@@ -195,7 +195,7 @@ onBeforeUnmount(() => cleanup?.())
 }
 
 .sphere-tag.is-accent {
-  background: var(--orange);
+  background: var(--accent);
   border-color: transparent;
   color: #fff;
 }

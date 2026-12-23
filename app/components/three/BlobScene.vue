@@ -61,10 +61,10 @@ function initScene(el: HTMLDivElement) {
     uDistort: { value: 0.24 },
     uFreq: { value: 0.85 },
     uSpeed: { value: 0.3 },
-    uBase: { value: new THREE.Color('#140405') },
-    uWarm: { value: new THREE.Color('#ff5a1a') },
-    uHot: { value: new THREE.Color('#ff230b') },
-    uCool: { value: new THREE.Color('#2f6bff') },
+    uBase: { value: new THREE.Color('#10030a') },
+    uWarm: { value: new THREE.Color('#ff3d6e') },
+    uHot: { value: new THREE.Color('#ff1438') },
+    uCool: { value: new THREE.Color('#6b5cff') },
   }
   const blob = new THREE.Mesh(
     new THREE.SphereGeometry(0.98, segments, segments),

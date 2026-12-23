@@ -153,7 +153,7 @@ void main() {
   float bands = 0.5 + 0.5 * sin(vNoise * 7.0 - uTime * 0.8);
   col += mix(uHot, uCool, bands) * fres * 0.15;
 
-  col += vec3(1.0, 0.92, 0.86) * sk * 1.1;
+  col += vec3(1.0, 0.94, 0.95) * sk * 1.1;
   col += uCool * sr * 0.35;
   col *= 0.82 + 0.3 * smoothstep(-0.8, 0.9, vNoise);
 

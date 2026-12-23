@@ -161,7 +161,7 @@ onBeforeUnmount(() => offScroll?.())
 
 .is-scrolled .header-inner {
   padding: 0 6px 0 16px;
-  background: rgba(18, 7, 5, 0.55);
+  background: rgba(12, 10, 11, 0.55);
   border-color: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);

@@ -23,7 +23,7 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'pl' },
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
-        { name: 'theme-color', content: '#ff5a14' },
+        { name: 'theme-color', content: '#ff2b44' },
       ],
       link: [{ rel: 'icon', type: 'image/svg+xml', href: `${baseURL}favicon.svg` }],
     },
