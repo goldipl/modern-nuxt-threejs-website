@@ -2,6 +2,8 @@
 
 A modern developer portfolio with 3D animations, built with **Nuxt 4**, **Three.js** (custom GLSL shaders), **GSAP ScrollTrigger** and **Lenis** (smooth scroll). Orange‑to‑red color palette, bold typography, bilingual (PL/EN).
 
+**Live demo:** https://goldipl.github.io/modern-nuxt-threejs-website/
+
 ![Hero section with the 3D WebGL blob](docs/screenshots/hero.jpg)
 
 ## Screenshots
@@ -56,7 +58,17 @@ Production:
 npm run build      # Node server (.output/)
 npm run preview
 
-npm run generate   # static export (.output/public) — Netlify, Vercel, GitHub Pages
+npm run generate   # static export (.output/public) — Netlify, Vercel, any static host
+```
+
+### GitHub Pages
+
+Every push to `main` deploys the site through [`.github/workflows/nuxtjs.yml`](.github/workflows/nuxtjs.yml). In the repository settings, set **Pages → Source** to **GitHub Actions**.
+
+The site is served from `https://<user>.github.io/<repo>/`, so it is built with the repository name as the base path:
+
+```bash
+NUXT_APP_BASE_URL=/<repo>/ npx nuxt build --preset github_pages
 ```
 
 ## Customization
