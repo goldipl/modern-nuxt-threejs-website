@@ -2,6 +2,47 @@
 
 A modern developer portfolio with 3D animations, built with **Nuxt 4**, **Three.js** (custom GLSL shaders), **GSAP ScrollTrigger** and **Lenis** (smooth scroll). Orange‑to‑red color palette, bold typography, bilingual (PL/EN).
 
+![Hero section with the 3D WebGL blob](docs/screenshots/hero.jpg)
+
+## Screenshots
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/work.jpg" alt="Work section with 3D tilt project cards"></td>
+    <td><img src="docs/screenshots/about.jpg" alt="About section with the 3D technology sphere"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Work</b>: project cards with 3D tilt</td>
+    <td align="center"><b>About</b>: 3D technology sphere</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/services.jpg" alt="Services section with the spinning 3D text cylinder"></td>
+    <td><img src="docs/screenshots/process.jpg" alt="Process section with horizontal scrolling"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Services</b>: spinning 3D text ring</td>
+    <td align="center"><b>Process</b>: pinned horizontal scroll</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/faq.jpg" alt="FAQ accordion"></td>
+    <td><img src="docs/screenshots/contact.jpg" alt="Contact section with a second 3D scene"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>FAQ</b>: accessible accordion</td>
+    <td align="center"><b>Contact</b>: magnetic button and a second 3D scene</td>
+  </tr>
+</table>
+
+### Mobile
+
+<p align="center">
+  <img src="docs/screenshots/mobile-hero.jpg" alt="Mobile hero" width="250">
+  &nbsp;
+  <img src="docs/screenshots/mobile-work.jpg" alt="Mobile work section" width="250">
+  &nbsp;
+  <img src="docs/screenshots/mobile-contact.jpg" alt="Mobile contact section" width="250">
+</p>
+
 ## Getting started
 
 ```bash
