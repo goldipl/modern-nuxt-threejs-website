@@ -113,7 +113,16 @@ onBeforeUnmount(() => {
     </div>
 
     <div class="hero-content">
-      <div class="hero-left">
+      <div class="hero-headline">
+        <p class="hero-role">
+          <span class="line"><span class="line-inner"><span class="slashes">//</span> {{ c.hero.roleTop }}</span></span>
+          <span class="line"><span class="line-inner role-light">{{ c.hero.roleBottom }}</span></span>
+        </p>
+        <TypeWriter class="hero-typing" :words="c.hero.typing" :play="ready" />
+        <p class="hero-meta"><span class="pulse-dot" />{{ c.hero.available }}</p>
+      </div>
+
+      <div class="hero-pitch">
         <p class="hero-tagline">
           <span v-for="(line, i) in c.hero.tagline" :key="`${i}-${line}`" class="line"><span class="line-inner">{{ line }}</span></span>
         </p>
@@ -131,15 +140,6 @@ onBeforeUnmount(() => {
             />
           </template>
         </div>
-      </div>
-
-      <div class="hero-right">
-        <p class="hero-role">
-          <span class="line"><span class="line-inner"><span class="slashes">//</span> {{ c.hero.roleTop }}</span></span>
-          <span class="line"><span class="line-inner role-light">{{ c.hero.roleBottom }}</span></span>
-        </p>
-        <TypeWriter class="hero-typing" :words="c.hero.typing" :play="ready" />
-        <p class="hero-meta"><span class="pulse-dot" />{{ c.hero.available }}</p>
       </div>
     </div>
 
@@ -281,11 +281,20 @@ onBeforeUnmount(() => {
   pointer-events: auto;
 }
 
-.hero-left {
+/* Lewa kolumna: rola + typing; prawa: tagline + statystyki */
+.hero-headline {
+  width: 33vw;
+}
+
+.hero-pitch {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
   max-width: 36vw;
 }
 
 .hero-tagline {
+  text-align: right;
   font-size: clamp(15px, 1.62vw, 30px);
   font-weight: 500;
   line-height: 1.02;
@@ -305,14 +314,14 @@ onBeforeUnmount(() => {
 
 /* Szklana kapsuła z dwiema tarczami */
 .hero-stats {
-  --dial: clamp(70px, 6.2vw, 110px);
+  --dial: clamp(56px, 4.96vw, 88px);
   display: flex;
   align-items: center;
-  gap: clamp(14px, 1.5vw, 26px);
+  gap: clamp(11px, 1.2vw, 21px);
   width: fit-content;
   max-width: 100%;
   margin-top: clamp(20px, 4vh, 44px);
-  padding: clamp(7px, 0.6vw, 11px) clamp(18px, 1.8vw, 32px) clamp(7px, 0.6vw, 11px) clamp(7px, 0.6vw, 11px);
+  padding: clamp(6px, 0.48vw, 9px) clamp(14px, 1.44vw, 26px) clamp(6px, 0.48vw, 9px) clamp(6px, 0.48vw, 9px);
   border: 1px solid rgba(255, 255, 255, 0.26);
   border-radius: 999px;
   background: linear-gradient(120deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.07));
@@ -325,13 +334,8 @@ onBeforeUnmount(() => {
   flex: none;
   align-self: stretch;
   width: 1px;
-  margin: 10px 0;
+  margin: 8px 0;
   background: linear-gradient(transparent, rgba(255, 255, 255, 0.5), transparent);
-}
-
-.hero-right {
-  width: 33vw;
-  margin-right: 1.5vw;
 }
 
 .hero-role {
@@ -415,12 +419,12 @@ onBeforeUnmount(() => {
 
 /* ---------- Responsywność ---------- */
 @media (max-width: 1100px) {
-  .hero-left {
-    max-width: 44vw;
+  .hero-headline {
+    width: 40vw;
   }
 
-  .hero-right {
-    width: 40vw;
+  .hero-pitch {
+    max-width: 44vw;
   }
 }
 
@@ -432,14 +436,17 @@ onBeforeUnmount(() => {
     padding-top: calc(var(--header-h) + 22px);
   }
 
-  .hero-right {
-    order: -1;
+  .hero-headline {
     width: auto;
-    margin: 0;
   }
 
-  .hero-left {
+  .hero-pitch {
+    align-items: flex-start;
     max-width: none;
+  }
+
+  .hero-tagline {
+    text-align: left;
   }
 
   .hero-role {
@@ -456,10 +463,10 @@ onBeforeUnmount(() => {
   }
 
   .hero-stats {
-    --dial: 60px;
-    gap: 12px;
+    --dial: 48px;
+    gap: 10px;
     margin-top: 18px;
-    padding-right: 16px;
+    padding-right: 13px;
   }
 
   .hero-scroll {
@@ -473,7 +480,7 @@ onBeforeUnmount(() => {
   }
 
   .hero-stats {
-    --dial: 62px;
+    --dial: 50px;
   }
 }
 </style>

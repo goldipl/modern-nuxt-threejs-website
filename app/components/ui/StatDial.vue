@@ -85,10 +85,11 @@ onMounted(() => {
 </template>
 
 <style scoped>
+/* Wszystkie wymiary liczone od --dial (średnica tarczy), więc rodzic skaluje całość jedną zmienną. */
 .stat-dial {
   display: flex;
   align-items: center;
-  gap: clamp(10px, 0.9vw, 16px);
+  gap: calc(var(--dial, 80px) * 0.15);
   min-width: 0;
 }
 
@@ -194,19 +195,19 @@ onMounted(() => {
 .stat-text {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: calc(var(--dial, 80px) * 0.06);
   min-width: 0;
 }
 
 .stat-index {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: max(9px, calc(var(--dial, 80px) * 0.118));
   letter-spacing: 0.08em;
   color: rgba(255, 255, 255, 0.62);
 }
 
 .stat-label {
-  font-size: clamp(13px, 1.02vw, 18px);
+  font-size: max(11px, calc(var(--dial, 80px) * 0.165));
   font-weight: 500;
   line-height: 1.16;
   white-space: pre-line;
